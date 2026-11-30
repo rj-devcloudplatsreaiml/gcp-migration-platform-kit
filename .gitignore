@@ -1,0 +1,31 @@
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Secrets & environment files
+*.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.json
+!**/sample*.json
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ansible
+*.retry

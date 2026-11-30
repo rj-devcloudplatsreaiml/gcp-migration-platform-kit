@@ -1,0 +1,6 @@
+---
+- name: MongoDB backup and restore workflow
+  hosts: mongodb_nodes
+  become: true
+  roles:
+    - mongodb-ops

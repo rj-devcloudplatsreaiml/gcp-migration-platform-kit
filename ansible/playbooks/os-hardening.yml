@@ -1,0 +1,6 @@
+---
+- name: Baseline OS hardening for migration VMs
+  hosts: all
+  become: true
+  roles:
+    - common-hardening

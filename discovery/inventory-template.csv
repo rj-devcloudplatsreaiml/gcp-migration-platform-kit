@@ -1,0 +1,6 @@
+item_id,scope_group,client_or_module,env,workload_name,workload_type,runtime_or_engine,target_platform,gke_exposure,current_cpu_ram,mongo_size_gb,external_deps,notes
+1,flagship,module-1,dev,flagship-mod1-api,microservice,nodejs,gke,internal,2c-4g,0,mongodb,Like-for-like migration
+2,flagship,daas,prod,daas-service-01,microservice,python,gke,internal,2c-4g,0,mongodb-elasticsearch,Part of ~16 DaaS services
+3,client-01,client-01,prod,client01-web-api,microservice,nodejs,gke,external,4c-8g,0,mongodb,Isolated client prod project
+4,client-01,client-01,prod,client01-mongo-vm,database,mongodb-ce,vm,none,4c-16g,40,none,Backup-restore + cutover plan
+5,client-01,client-01,prod,aws-es-connector,integration,elasticsearch-aws-mp,external-link,none,n/a,0,aws-marketplace-es,Connectivity & credentials only; no data migration
