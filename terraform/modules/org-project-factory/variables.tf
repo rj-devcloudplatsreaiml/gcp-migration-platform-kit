@@ -4,8 +4,19 @@ variable "project_id" {
 }
 
 variable "environment" {
-  description = "Environment identifier (dev, staging, prod)"
+  description = "Environment identifier (staging, uat, prod)"
   type        = string
+
+  validation {
+    condition     = contains(["staging", "uat", "prod"], var.environment)
+    error_message = "Environment must be one of: staging, uat, prod."
+  }
+}
+
+variable "region" {
+  description = "Primary GCP region"
+  type        = string
+  default     = "asia-south1"
 }
 
 variable "labels" {
