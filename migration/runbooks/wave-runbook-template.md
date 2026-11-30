@@ -2,6 +2,7 @@
 
 - Wave Name / Client:
 - Target GCP Project(s):
+- Environment (staging / uat / prod):
 - Maintenance Window:
 - Primary Engineer / Backup:
 - Client Approver / UAT Owner:
@@ -18,7 +19,7 @@
 1. Freeze non-essential deployments and record baseline metrics.
 2. Execute final MongoDB sync/restore and run data/checksum verification.
 3. Deploy workloads to target GKE namespaces and verify health probes.
-4. Cut over traffic/DNS and run smoke tests.
+4. Cut over traffic/DNS and run smoke tests (and complete UAT sign-off prior to prod).
 
 ## Rollback Trigger & Steps
 - Trigger: Data mismatch, critical outage, or failed health checks.
