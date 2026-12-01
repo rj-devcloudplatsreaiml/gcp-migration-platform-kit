@@ -1,0 +1,47 @@
+stages:
+  - lint
+  - validate
+  - plan
+
+image: hashicorp/terraform:1.9
+
+terraform_fmt:
+  stage: lint
+  script:
+    - terraform fmt -check -recursive terraform/
+
+.validate_template:
+  stage: validate
+  script:
+    - terraform -chdir="$ENV_DIR" init -backend=false
+    - terraform -chdir="$ENV_DIR" validate
+
+validate_flagship_staging:
+  extends: .validate_template
+  variables:
+    ENV_DIR: "terraform/environments/flagship-staging"
+
+validate_flagship_uat:
+  extends: .validate_template
+  variables:
+    ENV_DIR: "terraform/environments/flagship-uat"
+
+validate_flagship_prod:
+  extends: .validate_template
+  variables:
+    ENV_DIR: "terraform/environments/flagship-prod"
+
+validate_client01_staging:
+  extends: .validate_template
+  variables:
+    ENV_DIR: "terraform/environments/client-01-staging"
+
+validate_client01_uat:
+  extends: .validate_template
+  variables:
+    ENV_DIR: "terraform/environments/client-01-uat"
+
+validate_client01_prod:
+  extends: .validate_template
+  variables:
+    ENV_DIR: "terraform/environments/client-01-prod"
