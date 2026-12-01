@@ -1,0 +1,6 @@
+terraform {
+  backend "gcs" {
+    bucket = "REPLACE_WITH_STATE_BUCKET_NAME"
+    prefix = "envs/REPLACE_WITH_ENV_NAME"
+  }
+}
