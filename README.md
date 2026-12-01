@@ -1,9 +1,48 @@
 # GCP Migration Platform Kit (staging, uat, prod)
 
-15 GCP environments (Flagship and client-01 through client-06 across staging, uat, and prod) in asia-south1.
+Infrastructure-as-code, automation, and cutover runbooks for migrating 15 GCP environments (Flagship and client-01 through client-06 across staging, uat, and prod) in asia-south1.
 
-## Execution
-1. Run terraform fmt -check -recursive terraform/ and validate each environment under terraform/environments/.
-2. Configure remote GCS backend (terraform/backend.tf.example) and local terraform.tfvars (ignored by .gitignore).
-3. Run Ansible preflight and connectivity checks for staging, then uat, then prod.
-4. Execute terraform plan and apply by wave (staging -> uat -> prod) and follow migration/cutover-runbook.md, security/secret-manager-checklist.md, discovery/mongodb-cutover-checklist.md, and kubernetes/app-deployment-template.yaml.
+## Environments and Scope
+- Active environments: staging, uat, and prod only.
+- 15 environment roots under terraform/environments/:
+  - flagship-staging, flagship-uat, flagship-prod
+  - client-01-staging through client-06-staging
+  - client-01-uat through client-06-uat
+  - client-01-prod through client-06-prod
+
+## Repository Structure
+- terraform/modules/: org-project-factory, network-security, artifact-registry, gke-cluster, and connectivity-external
+- terraform/environments/: All 15 environment root configurations with non-overlapping CIDRs and terraform.tfvars.example
+- terraform/backend.tf.example: Remote GCS state backend template
+- .github/workflows/terraform-validate.yml and .gitlab-ci.yml: CI validation pipelines
+- ansible/inventories/ and ansible/playbooks/: Environment inventories, platform_preflight.yml, and es_connectivity_check.yml
+- migration/cutover-runbook.md: Wave rollout runbook (staging -> uat -> prod)
+- security/secret-manager-checklist.md: Secret Manager (aws-es-credentials-<env>) and IAM verification checklist
+- discovery/mongodb-cutover-checklist.md: Pre-cutover, sync/lag, and post-cutover verification checklist
+- kubernetes/app-deployment-template.yaml: Baseline GKE Deployment template
+
+## How to Execute in a Migration Project
+
+### 1. Format and Offline Validate All Environments
+Run:
+  terraform fmt -check -recursive terraform/
+  for env_dir in terraform/environments/*; do
+    terraform -chdir="$env_dir" init -backend=false >/dev/null
+    terraform -chdir="$env_dir" validate
+  done
+
+### 2. Configure Remote State and Local Variables
+1. Copy terraform/backend.tf.example and set your GCS state bucket and environment prefix.
+2. Copy terraform.tfvars.example to terraform.tfvars inside each target environment directory (ignored by .gitignore) and fill in real project_id, region, and es_endpoint_host values.
+
+### 3. Run Ansible Preflight and Connectivity Checks
+Run:
+  ansible-playbook -i ansible/inventories/staging/hosts.ini ansible/playbooks/platform_preflight.yml --check
+  ansible-playbook -i ansible/inventories/staging/hosts.ini ansible/playbooks/es_connectivity_check.yml --check
+
+Repeat against uat and prod inventories as each wave runs.
+
+### 4. Execute Rollout by Wave (staging -> uat -> prod)
+1. Authenticate to GCP (gcloud auth application-default login) and set/verify the target project.
+2. Run terraform init, terraform plan, and terraform apply for staging first, then uat, then prod.
+3. Complete security/secret-manager-checklist.md, discovery/mongodb-cutover-checklist.md, and migration/cutover-runbook.md, then deploy workloads using kubernetes/app-deployment-template.yaml.
