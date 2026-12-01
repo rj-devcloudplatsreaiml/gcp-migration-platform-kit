@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: migration-app
+  labels:
+    app: migration-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: migration-app
+  template:
+    metadata:
+      labels:
+        app: migration-app
+    spec:
+      containers:
+        - name: app
+          image: asia-south1-docker.pkg.dev/REPLACE_PROJECT_ID/REPLACE_REPO_NAME/migration-app:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_ENV
+              value: "REPLACE_WITH_STAGING_UAT_OR_PROD"
+            - name: ES_ENDPOINT_HOST
+              value: "REPLACE_ES_ENDPOINT_HOST"
