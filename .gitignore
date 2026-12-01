@@ -32,3 +32,14 @@ override.tf.json
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# Terraform local variables and credentials
+*.tfvars
+!*.tfvars.example
+*.tfstate
+*.tfstate.*
+*.pem
+*.key
+*.json
+!**/package.json
+!**/package-lock.json
