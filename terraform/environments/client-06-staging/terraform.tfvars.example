@@ -1,0 +1,3 @@
+project_id       = "client-06-staging-001"
+region           = "asia-south1"
+es_endpoint_host = "es-client-06-staging.example.aws-marketplace.internal"

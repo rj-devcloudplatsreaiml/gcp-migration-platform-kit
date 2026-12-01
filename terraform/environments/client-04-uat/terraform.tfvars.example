@@ -1,0 +1,3 @@
+project_id       = "client-04-uat-001"
+region           = "asia-south1"
+es_endpoint_host = "es-client-04-uat.example.aws-marketplace.internal"
