@@ -1,0 +1,3 @@
+project_id       = "flagship-prod-001"
+region           = "asia-south1"
+es_endpoint_host = "es-prod.example.aws-marketplace.internal"
